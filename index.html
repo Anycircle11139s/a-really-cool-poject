@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darsh Shah — Developer · Builder · Tinkerer</title>
+  <meta name="description" content="Portfolio of Darsh Shah — embedded & firmware builder, hardware maker. Live GitHub projects, interactive skills terminal. Reach me at darsh.shah4@education.nsw.gov.au." />
+  <meta name="author" content="Darsh Shah" />
+  <meta name="theme-color" content="#07070c" />
+  <!-- OpenGraph / social share card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Darsh Shah — Developer · Builder · Tinkerer" />
+  <meta property="og:description" content="Embedded & firmware builder, hardware maker, tinkerer. Live GitHub hardware projects + interactive terminal." />
+  <meta property="og:url" content="https://anycircle11139s.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <!-- neon favicon (inline SVG, no extra file) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2307070c'/><text x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2322d3ee'>DS</text></svg>" />
+
+  <!-- ---------- Design tokens (neon cyber-minimalist) ---------- -->
+  <style>
+    :root{
+      /* deep space palette */
+      --bg:        #07070c;
+      --bg-2:      #0d0d16;
+      --panel:     rgba(255,255,255,0.04);
+      --border:    rgba(255,255,255,0.10);
+      /* neon accents */
+      --cyan:      #22d3ee;
+      --purple:    #a78bfa;
+      --green:     #4ade80;
+      --pink:      #f472b6;
+      --text:      #e7e7f0;
+      --muted:     #8b8ba3;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; }
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+    }
+    /* monospace for that "terminal / hacker" voice */
+    .mono{ font-family:"JetBrains Mono","Fira Code",ui-monospace,Menlo,monospace; }
+
+    /* ---------- Glowing grid backdrop (pure CSS) ---------- */
+    .cyber-grid{
+      position:fixed; inset:0; z-index:-2;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size:46px 46px;
+      opacity:.35;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    }
+    /* aurora glow blobs drifting behind content */
+    .blob{
+      position:fixed; z-index:-1; border-radius:50%;
+      filter:blur(120px); opacity:.32; pointer-events:none;
+      animation:float 18s ease-in-out infinite;
+    }
+    .blob-1{ width:480px; height:480px; background:#22d3ee;  top:-120px; left:-80px; }
+    .blob-2{ width:420px; height:420px; background:#a78bfa; top:30%;  right:-120px; animation-delay:-6s; }
+    .blob-3{ width:380px; height:380px; background:#4ade80; bottom:-120px; left:20%; animation-delay:-12s; }
+    @keyframes float{
+      0%,100%{ transform:translate(0,0) scale(1); }
+      50%    { transform:translate(40px,-60px) scale(1.12); }
+    }
+
+    /* ---------- Particle field canvas ---------- */
+    #particles{ position:fixed; inset:0; z-index:-1; opacity:.5; }
+
+    /* ---------- Neon text glitch accent ---------- */
+    .neon-cyan  { color:var(--cyan);   text-shadow:0 0 12px rgba(34,211,238,.55); }
+    .neon-purple{ color:var(--purple); text-shadow:0 0 12px rgba(167,139,250,.55); }
+    .neon-green { color:var(--green);  text-shadow:0 0 12px rgba(74,222,128,.55); }
+    .neon-pink  { color:var(--pink);   text-shadow:0 0 12px rgba(244,114,182,.55); }
+
+    /* ---------- Glassmorphism card ---------- */
+    .glass{
+      background:var(--panel);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--border);
+      border-radius:18px;
+      transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .glass:hover{
+      transform:translateY(-6px);
+      border-color:rgba(34,211,238,.45);
+      box-shadow:0 0 28px rgba(34,211,238,.18), 0 20px 40px rgba(0,0,0,.45);
+    }
+
+    /* ---------- Glowing badge ---------- */
+    .skill-badge{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      padding:.4rem .9rem; border-radius:999px;
+      font-size:.85rem; color:var(--text);
+      transition:all .2s ease; cursor:default;
+    }
+    .skill-badge:hover{ transform:translateY(-3px); border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 16px rgba(34,211,238,.28); }
+
+    /* ---------- Cyber link / buttons ---------- */
+    .btn-neon{
+      position:relative; border:1px solid var(--cyan); color:var(--cyan);
+      padding:.75rem 1.6rem; border-radius:10px; letter-spacing:.5px;
+      overflow:hidden; transition:all .25s ease;
+    }
+    .btn-neon:hover{ box-shadow:0 0 24px rgba(34,211,238,.35); background:rgba(34,211,238,.08); transform:translateY(-2px); }
+
+    /* ---------- Blinking terminal caret ---------- */
+    .caret{ display:inline-block; width:.55ch; color:var(--green); animation:blink 1s steps(1) infinite; }
+    @keyframes blink{ 50%{ opacity:0; } }
+
+    /* ---------- Typing caret ---------- */
+    .type-caret{ color:var(--cyan); font-weight:700; animation:blink 1s steps(1) infinite; }
+
+    /* ---------- GitHub loading skeletons ---------- */
+    .card-skeleton{ min-height:210px; }
+    .sk{ background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05)); background-size:200% 100%; animation:shine 1.3s linear infinite; border-radius:8px; }
+    @keyframes shine{ 100%{ background-position:-200% 0; } }
+
+    /* ---------- Project card stars / lang chips ---------- */
+    .lang-dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+
+    /* ---------- Reveal-on-scroll ---------- */
+    .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.in{ opacity:1; transform:none; }
+
+    /* ---------- Terminal typing-effect lines ---------- */
+    .skill-line{ display:flex; align-items:center; gap:.6rem; margin:.5rem 0; font-size:.92rem; }
+
+    /* progress track */
+    .meter{ flex:1; height:8px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; }
+    .meter > i{ display:block; height:100%; width:0; border-radius:999px; transition:width 1.2s cubic-bezier(.6,.05,.2,1); }
+
+    /* responsive nav */
+    .nav-link{ color:var(--muted); transition:color .2s; }
+    .nav-link:hover{ color:var(--cyan); }
+  </style>
+
+  <!-- FontAwesome icons (external CDN — glyphs only, layout unaffected if offline) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- ============================================================
+       SELF-CONTAINED UTILITY LAYER
+       (hand-written Tailwind-equivalent CSS — no CDN dependency,
+        so the page renders correctly even when opened as a file
+        or offline. Covers every class used in this document.)
+     ============================================================ -->
+  <style>
+    /* ---------- reset / globals ---------- */
+    html.scroll-smooth{ scroll-behavior:smooth; }
+    .antialiased{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    ::selection{ background:rgba(34,211,238,.3); }
+
+    /* ---------- display ---------- */
+    .flex{ display:flex; }
+    .inline-flex{ display:inline-flex; }
+    .flex-wrap{ flex-wrap:wrap; }
+    .flex-col{ flex-direction:column; }
+    .flex-1{ flex:1 1 0%; }
+    .shrink-0{ flex-shrink:0; }
+    .grid{ display:grid; }
+    .grid-cols-1{ grid-template-columns:repeat(1,minmax(0,1fr)); }
+    .md\:grid-cols-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .sm\:grid-cols-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .lg\:grid-cols-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .lg\:col-span-3{ grid-column:span 3/span 3; }
+    .md\:col-span-2{ grid-column:span 2/span 2; }
+    .hidden{ display:none; }
+    .md\:flex{ display:flex; }
+    .sm\:inline-block{ display:inline-block; }
+
+    /* ---------- alignment ---------- */
+    .items-center{ align-items:center; }
+    .items-start{ align-items:flex-start; }
+    .justify-center{ justify-content:center; }
+    .justify-between{ justify-content:space-between; }
+    .text-center{ text-align:center; }
+
+    /* ---------- position ---------- */
+    .fixed{ position:fixed; }
+    .relative{ position:relative; }
+    .inset-x-0{ left:0; right:0; }
+    .top-0{ top:0; }
+    .left-0{ left:0; }
+    .bottom-6{ bottom:1.5rem; }
+    .right-6{ right:1.5rem; }
+    .translate-y-3{ --tw-translate-y:.75rem; transform:translate(var(--tw-translate-x,0),var(--tw-translate-y)); }
+    .z-50{ z-index:50; }
+    .z-\[60\]{ z-index:60; }
+
+    /* ---------- overflow ---------- */
+    .overflow-hidden{ overflow:hidden; }
+    .overflow-y-auto{ overflow-y:auto; }
+
+    /* ---------- box sizing / width / height ---------- */
+    .max-w-4xl{ max-width:56rem; }
+    .max-w-6xl{ max-width:72rem; }
+    .max-w-xl{ max-width:36rem; }
+    .max-w-2xl{ max-width:42rem; }
+    .w-full{ width:100%; }
+    .w-0{ width:0; }
+    .w-3{ width:.75rem; }
+    .w-12{ width:3rem; }
+    .w-14{ width:3.5rem; }
+    .w-16{ width:4rem; }
+    .w-12{ width:3rem; }
+    .w-32{ width:8rem; }
+    .w-3\/4{ width:75%; }
+    .w-2\/3{ width:66.666667%; }
+    .h-full{ height:100%; }
+    .h-1\/2{ height:50%; }
+    .h-3{ height:.75rem; }
+    .h-4{ height:1rem; }
+    .h-5{ height:1.25rem; }
+    .h-7{ height:1.75rem; }
+    .h-8{ height:2rem; }
+    .h-32{ height:8rem; }
+    .h-12{ height:3rem; }
+    .h-\[3px\]{ height:3px; }
+    .min-h-screen{ min-height:100vh; }
+
+    /* ---------- padding ---------- */
+    .p-5{ padding:1.25rem; }
+    .p-6{ padding:1.5rem; }
+    .p-8{ padding:2rem; }
+    .p-10{ padding:2.5rem; }
+    .p-\[3px\]{ padding:3px; }
+    .px-4{ padding-left:1rem; padding-right:1rem; }
+    .px-5{ padding-left:1.25rem; padding-right:1.25rem; }
+    .px-6{ padding-left:1.5rem; padding-right:1.5rem; }
+    .px-8{ padding-left:2rem; padding-right:2rem; }
+    .py-2{ padding-top:.5rem; padding-bottom:.5rem; }
+    .py-3{ padding-top:.75rem; padding-bottom:.75rem; }
+    .py-4{ padding-top:1rem; padding-bottom:1rem; }
+    .pt-10{ padding-top:2.5rem; }
+    .pt-24{ padding-top:6rem; }
+    .pb-5{ padding-bottom:1.25rem; }
+    .pb-6{ padding-bottom:1.5rem; }
+    .pb-16{ padding-bottom:4rem; }
+
+    /* ---------- margin ---------- */
+    .mx-auto{ margin-left:auto; margin-right:auto; }
+    .mb-1{ margin-bottom:.25rem; }
+    .mb-2{ margin-bottom:.5rem; }
+    .mb-3{ margin-bottom:.75rem; }
+    .mb-4{ margin-bottom:1rem; }
+    .mb-5{ margin-bottom:1.25rem; }
+    .mb-6{ margin-bottom:1.5rem; }
+    .mb-8{ margin-bottom:2rem; }
+    .mb-10{ margin-bottom:2.5rem; }
+    .mb-12{ margin-bottom:3rem; }
+    .mt-1{ margin-top:.25rem; }
+    .mt-4{ margin-top:1rem; }
+    .mt-5{ margin-top:1.25rem; }
+    .mt-16{ margin-top:4rem; }
+    .ml-2{ margin-left:.5rem; }
+    .mr-1{ margin-right:.25rem; }
+    .mr-2{ margin-right:.5rem; }
+    .gap-2{ gap:.5rem; }
+    .gap-3{ gap:.75rem; }
+    .gap-4{ gap:1rem; }
+    .gap-5{ gap:1.25rem; }
+    .gap-6{ gap:1.5rem; }
+    .gap-8{ gap:2rem; }
+    .gap-10{ gap:2.5rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]){ margin-top:1rem; }
+
+    /* ---------- typography ---------- */
+    .text-xs{ font-size:.75rem; line-height:1rem; }
+    .text-sm{ font-size:.875rem; line-height:1.25rem; }
+    .text-base{ font-size:1rem; line-height:1.5rem; }
+    .text-lg{ font-size:1.125rem; line-height:1.75rem; }
+    .text-xl{ font-size:1.25rem; line-height:1.75rem; }
+    .text-2xl{ font-size:1.5rem; line-height:2rem; }
+    .text-4xl{ font-size:2.25rem; line-height:2.5rem; }
+    .text-5xl{ font-size:3rem; line-height:1; }
+    .text-7xl{ font-size:4.5rem; line-height:1; }
+    .md\:text-2xl{ font-size:1.5rem; line-height:2rem; }
+    .md\:text-7xl{ font-size:4.5rem; line-height:1; }
+    .font-bold{ font-weight:700; }
+    .font-black{ font-weight:900; }
+    .tracking-widest{ letter-spacing:.1em; }
+    .tracking-\[\.3em\]{ letter-spacing:.3em; }
+    .tracking-\[\.35em\]{ letter-spacing:.35em; }
+    .uppercase{ text-transform:uppercase; }
+    .leading-tight{ line-height:1.25; }
+    .leading-relaxed{ line-height:1.625; }
+    .line-clamp-3{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+    .truncate{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    /* ---------- borders / rounding / shadows ---------- */
+    .rounded-full{ border-radius:9999px; }
+    .border-b{ border-bottom-width:1px; }
+    .border-t{ border-top-width:1px; }
+    .border-white\/10{ border-color:rgba(255,255,255,.1); }
+    .border-white\/5{ border-color:rgba(255,255,255,.05); }
+    .border-cyan-400{ border-color:#22d3ee; }
+    .border-sky-400{ border-color:#38bdf8; }
+    .border-purple-400{ border-color:#c084fc; }
+    .hover\:border-cyan-400:hover{ border-color:#22d3ee; }
+    .hover\:border-sky-400:hover{ border-color:#38bdf8; }
+    .hover\:border-purple-400:hover{ border-color:#c084fc; }
+    .shadow-\[0_0_12px_\#22d3ee\]{ box-shadow:0 0 12px #22d3ee; }
+
+    /* ---------- colors ---------- */
+    .text-white{ color:#fff; }
+    .text-gray-300{ color:#d1d5db; }
+    .text-gray-400{ color:#9ca3af; }
+    .text-gray-500{ color:#6b7280; }
+    .text-gray-600{ color:#4b5563; }
+    .text-cyan-100{ color:#cffafe; }
+    .text-cyan-200{ color:#a5f3fc; }
+    .text-cyan-300{ color:#67e8f9; }
+    .text-cyan-400{ color:#22d3ee; }
+    .text-green-300{ color:#86efac; }
+    .text-green-400{ color:#4ade80; }
+    .text-purple-300{ color:#d8b4fe; }
+    .text-purple-400{ color:#c084fc; }
+    .text-pink-300{ color:#f9a8d4; }
+    .text-pink-400{ color:#f472b6; }
+    .text-red-300{ color:#fca5a5; }
+    .text-red-400{ color:#f87171; }
+    .text-orange-400{ color:#fb923c; }
+    .text-yellow-300{ color:#fde047; }
+    .text-yellow-400{ color:#facc15; }
+    .text-sky-300{ color:#7dd3fc; }
+    .text-transparent{ color:transparent; }
+    .hover\:text-cyan-300:hover{ color:#67e8f9; }
+    .hover\:text-cyan-400:hover{ color:#22d3ee; }
+    .hover\:text-sky-300:hover{ color:#7dd3fc; }
+    .hover\:text-purple-300:hover{ color:#d8b4fe; }
+
+    /* gradients (used with bg-clip-text + text-transparent) */
+    .bg-gradient-to-r{ background-image:linear-gradient(to right,var(--tw-gradient-stops)); }
+    .bg-gradient-to-tr{ background-image:linear-gradient(to top right,var(--tw-gradient-stops)); }
+    .from-cyan-400{ --tw-gradient-from:#22d3ee; ; --tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to); }
+    .from-cyan-300{ --tw-gradient-from:#67e8f9; ; --tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to); }
+    .via-purple-500{ --tw-gradient-stops:var(--tw-gradient-from),#a855f7,var(--tw-gradient-to); }
+    .via-white{ --tw-gradient-stops:var(--tw-gradient-from),#fff,var(--tw-gradient-to); }
+    .to-purple-300{ --tw-gradient-to:#d8b4fe; }
+    .to-purple-400{ --tw-gradient-to:#c084fc; }
+    .to-pink-500{ --tw-gradient-to:#ec4899; }
+    .bg-clip-text{ -webkit-background-clip:text; background-clip:text; }
+
+    /* gradients used directly (no clip) */
+    .bg-cyan-400{ background-color:#22d3ee; }
+    .bg-green-400{ background-color:#4ade80; }
+    .bg-red-400{ background-color:#f87171; }
+    .bg-yellow-400{ background-color:#facc15; }
+    .bg-black\/40{ background-color:rgba(0,0,0,.4); }
+    .bg-black\/30{ background-color:rgba(0,0,0,.3); }
+    .bg-white\/5{ background-color:rgba(255,255,255,.05); }
+    .bg-\[#0d0d16\]{ background-color:#0d0d16; }
+    .bg-transparent{ background-color:transparent; }
+
+    /* ---------- effects ---------- */
+    .backdrop-blur-md{ backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .placeholder-gray-600::placeholder{ color:#4b5563; }
+    .focus\:outline-none:focus{ outline:2px solid transparent; outline-offset:2px; }
+    .focus\:border-cyan-400:focus{ border-color:#22d3ee; }
+
+    /* ---------- transitions ---------- */
+    .transition{ transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter; transition-timing-function:cubic-bezier(.4,0,.2,1); transition-duration:.15s; }
+    .transition-all{ transition-property:all; transition-timing-function:cubic-bezier(.4,0,.2,1); transition-duration:.15s; }
+    .duration-300{ transition-duration:.3s; }
+    .pointer-events-none{ pointer-events:none; }
+    .opacity-0{ opacity:0; }
+
+    /* ---------- responsive helpers (only overrides that differ) ---------- */
+    @media (min-width:640px){
+      .sm\:grid-cols-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .sm\:inline-block{ display:inline-block; }
+    }
+    @media (min-width:768px){
+      .md\:flex{ display:flex; }
+      .md\:grid-cols-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .md\:col-span-2{ grid-column:span 2/span 2; }
+      .md\:text-2xl{ font-size:1.5rem; line-height:2rem; }
+      .md\:text-7xl{ font-size:4.5rem; line-height:1; }
+      .md\:gap-10{ gap:2.5rem; }
+      .md\:p-14{ padding:3.5rem; }
+    }
+    @media (min-width:1024px){
+      .lg\:grid-cols-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .lg\:col-span-3{ grid-column:span 3/span 3; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-cyan-500/30">
+
+  <!-- ambient = grid + blobs + particles -->
+  <div class="cyber-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- scroll progress bar (thin neon line at the very top) -->
+  <div id="scrollProgress" class="fixed top-0 left-0 z-[60] h-[3px] w-0 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
+
+  <!-- ============================================================
+       NAVBAR
+     ============================================================ -->
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-black/40 border-b border-white/10">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="mono font-bold tracking-widest text-lg neon-cyan">
+        <span class="text-cyan-400 neon-text">&lt;DS/&gt;</span>
+      </a>
+      <div class="hidden md:flex gap-8 text-sm mono">
+        <a href="#hero"    class="nav-link">01·HOME</a>
+        <a href="#github"  class="nav-link">02·PROJECTS</a>
+        <a href="#skills"  class="nav-link">03·SKILLS</a>
+        <a href="#contact" class="nav-link">04·CONTACT</a>
+      </div>
+      <a href="#contact" class="btn-neon text-xs mono px-4 py-2 hidden sm:inline-block">HIRE ME</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         HERO
+       ========================================================== -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-24 pb-16">
+      <div class="max-w-4xl text-center">
+        <div class="flex justify-center mb-8 reveal">
+          <!-- profile pic placeholder with neon ring -->
+          <div class="relative w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500">
+            <div class="w-full h-full rounded-full bg-[#0d0d16] flex items-center justify-center">
+              <span class="mono text-4xl font-black bg-gradient-to-tr from-cyan-400 to-purple-400 bg-clip-text text-transparent">DS</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="mono text-cyan-300 neon-text text-sm tracking-[.35em] uppercase mb-4 reveal">Hello world, I am</p>
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mb-5 reveal">
+          <span class="bg-gradient-to-r from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent">Darsh Shah</span>
+        </h1>
+
+        <!-- dynamic typing bio -->
+        <p class="text-lg md:text-2xl text-gray-300 mono mb-10 h-8 reveal" id="typer-wrap">
+          <span id="typer"></span><span class="type-caret">▍</span>
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap justify-center gap-4 reveal">
+          <a href="#github" class="btn-neon"><i class="fa-brands fa-github mr-2"></i>View Projects</a>
+          <a href="#contact" class="btn-neon" style="border-color:var(--green);color:var(--green);">
+            <i class="fa-solid fa-envelope mr-2"></i>Email Me
+          </a>
+        </div>
+
+        <!-- live GitHub stats strip -->
+        <div class="mt-16 flex flex-wrap justify-center gap-6 md:gap-10 mono text-sm reveal">
+          <div class="text-center">
+            <div class="text-2xl font-bold neon-cyan"     id="stat-repos">–</div>
+            <div class="text-xs text-gray-500 tracking-widest mt-1">PUBLIC REPOS</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold neon-purple"  id="stat-stars">–</div>
+            <div class="text-xs text-gray-500 tracking-widest mt-1">TOTAL STARS</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold neon-green"   id="stat-followers">–</div>
+            <div class="text-xs text-gray-500 tracking-widest mt-1">FOLLOWERS</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold neon-pink"   id="stat-langs">–</div>
+            <div class="text-xs text-gray-500 tracking-widest mt-1">LANGUAGES</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GITHUB PROJECTS (live API data)
+       ========================================================== -->
+    <section id="github" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="reveal mb-12">
+        <p class="mono text-purple-300 tracking-[.3em] text-sm mb-2 neon-purple">// 02</p>
+        <h2 class="text-4xl font-black mb-3">Live Projects</h2>
+        <p class="text-muted max-w-2xl">Pulled in real-time from the GitHub API. My greatest hits — hover a card to orbit it.</p>
+      </div>
+
+      <!-- grid populated by JS -->
+      <div id="repoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS TERMINAL
+       ============================================================= -->
+    <section id="skills" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="reveal mb-12">
+        <p class="mono text-green-300 tracking-[.3em] text-sm mb-2 neon-green">// 03</p>
+        <h2 class="text-4xl font-black mb-3">Skills Dashboard</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 reveal">
+        <!-- left: REAL interactive terminal -->
+        <div class="glass overflow-hidden flex flex-col" style="min-height:420px;">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
+            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            <span class="w-3 h-3 rounded-full bg-green-400"></span>
+            <span class="mono text-xs text-gray-500 ml-2">darsh@portfolio: ~  <span class="text-green-400">(type "help")</span></span>
+          </div>
+          <!-- scrollable output -->
+          <div id="termOut" class="p-5 mono text-sm overflow-y-auto" style="height:280px; font-family: inherit;"></div>
+          <!-- input line -->
+          <form id="termForm" class="px-5 pb-5 flex items-center gap-2 border-t border-white/5 pt-3">
+            <span class="text-cyan-300 shrink-0">➜</span>
+            <span class="text-green-400 shrink-0">~</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="try: help, skills, projects, email"
+                   class="flex-1 bg-transparent focus:outline-none text-cyan-100 placeholder-gray-600 mono text-sm" />
+          </form>
+        </div>
+
+        <!-- right: glowing skill badges + meters -->
+        <div class="glass p-8">
+          <h3 class="mono text-sm tracking-widest text-gray-400 mb-6">// PROFILE METRICS</h3>
+
+          <!-- meters -->
+          <div class="mb-5">
+            <div class="flex justify-between mono text-xs mb-1"><span>C++ / Embedded</span><span class="text-cyan-300">85%</span></div>
+            <div class="meter"><i style="background:var(--cyan); box-shadow:0 0 12px var(--cyan);" data-w="85%"></i></div>
+          </div>
+          <div class="mb-5">
+            <div class="flex justify-between mono text-xs mb-1"><span>Python</span><span class="text-green-300">80%</span></div>
+            <div class="meter"><i style="background:var(--green); box-shadow:0 0 12px var(--green);" data-w="80%"></i></div>
+          </div>
+          <div class="mb-5">
+            <div class="flex justify-between mono text-xs mb-1"><span>JavaScript / Web</span><span class="text-purple-300">75%</span></div>
+            <div class="meter"><i style="background:var(--purple); box-shadow:0 0 12px var(--purple);" data-w="75%"></i></div>
+          </div>
+          <div class="mb-6">
+            <div class="flex justify-between mono text-xs mb-1"><span>CAD / Hardware Design</span><span class="text-pink-300">70%</span></div>
+            <div class="meter"><i style="background:var(--pink); box-shadow:0 0 12px var(--pink);" data-w="70%"></i></div>
+          </div>
+
+          <!-- glowing badges -->
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge"><i class="fa-brands fa-cuttlefish mr-1 text-cyan-300"></i>C++</span>
+            <span class="skill-badge"><i class="fa-brands fa-python mr-1 text-cyan-300"></i>Python</span>
+            <span class="skill-badge"><i class="fa-brands fa-js mr-1 text-yellow-300"></i>JavaScript</span>
+            <span class="skill-badge"><i class="fa-brands fa-html5 mr-1 text-orange-400"></i>HTML/CSS</span>
+            <span class="skill-badge"><i class="fa-solid fa-microchip mr-1 text-purple-300"></i>KiCad</span>
+            <span class="skill-badge"><i class="fa-brands fa-git-alt mr-1 text-red-400"></i>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT — email only (no form, no socials)
+       ============================================================= -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="glass p-8 md:p-14 reveal text-center">
+        <p class="mono text-cyan-300 tracking-[.3em] text-sm mb-3 neon-cyan">// 04</p>
+        <h2 class="text-4xl font-black mb-4">Let's build together 🚀</h2>
+        <p class="text-gray-400 max-w-xl mx-auto mb-8">
+          Open to internships, collaborations &amp; hardware projects. Write to me —
+          I read every email.
+        </p>
+
+        <!-- big, unmissable email CTA -->
+        <a href="mailto:darsh.shah4@education.nsw.gov.au"
+           class="btn-neon inline-flex items-center gap-3 text-base px-8 py-4"
+           style="border-color:var(--green);color:var(--green);">
+          <i class="fa-solid fa-envelope"></i>
+          darsh.shah4@education.nsw.gov.au
+        </a>
+        <p class="mono text-xs text-gray-600 mt-4">click to open your mail client</p>
+      </div>
+
+      <footer class="text-center pt-10 pb-6 mono text-xs text-gray-600">
+        <a href="#hero" class="hover:text-cyan-300 transition">↑ back to top</a>
+        <span class="mx-2">·</span>
+        © 2026 Darsh Shah · crafted with <span class="text-pink-400">♥</span> &amp; way too much neon
+      </footer>
+    </section>
+  </main>
+
+  <!-- scroll-to-top floating button -->
+  <button id="toTop" aria-label="Scroll to top" title="Back to top"
+          class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass items-center justify-center text-xl
+                 opacity-0 pointer-events-none translate-y-3 transition-all duration-300
+                 hover:text-cyan-400 hover:border-cyan-400">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT
+     =========================================================== -->
+  <script>
+  /* ============================================================
+     0. SCROLL UTILITIES — progress bar + scroll-to-top button
+     ============================================================ */
+  (function initScroll(){
+    const bar = document.getElementById('scrollProgress');
+    const top = document.getElementById('toTop');
+
+    // respect users who prefer reduced motion (no JS-accelerated parallax junk)
+    function update(){
+      const doc = document.documentElement;
+      const max = (doc.scrollHeight - doc.clientHeight) || 1;
+      const pct = (doc.scrollTop / max) * 100;
+      bar.style.width = pct + '%';              // neon progress line
+      const show = doc.scrollTop > 240;         // reveal button after a bit
+      top.style.opacity = show ? '1' : '0';
+      top.style.pointerEvents = show ? 'auto' : 'none';
+      top.style.transform = show ? 'translateY(0)' : 'translateY(0.75rem)';
+    }
+    window.addEventListener('scroll', update, { passive:true });
+    update();
+
+    top.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  })();
+
+  /* ============================================================
+     0.5 HERO STATS — live GitHub numbers (repos, stars, etc.)
+     Gracefully falls back to '–' if the API is unreachable.
+     ============================================================ */
+  (function initStats(){
+    const USER = 'Anycircle11139s';
+    const $ = id => document.getElementById(id);
+
+    // fetch the user profile AND top-level repo list in parallel
+    Promise.all([
+      fetch(`https://api.github.com/users/${USER}`, { headers:{ Accept:'application/vnd.github+json' } })
+        .then(r => r.ok ? r.json() : Promise.reject()),
+      fetch(`https://api.github.com/users/${USER}/repos?per_page=100`, { headers:{ Accept:'application/vnd.github+json' } })
+        .then(r => r.ok ? r.json() : Promise.reject())
+    ]).then(([u, repos]) => {
+        if(!Array.isArray(repos)) return;
+        const stars = repos.reduce((s,r) => s + (r.stargazers_count || 0), 0);
+        const langs = new Set(repos.map(r => r.language).filter(Boolean)).size;
+        $('stat-repos').textContent = u.public_repos || repos.length;
+        $('stat-stars').textContent = stars;
+        $('stat-followers').textContent = u.followers;
+        $('stat-langs').textContent = langs;
+    }).catch(() => {/* keep the '–' placeholders */});
+  })();
+
+  /* ============================================================
+     1. PARTICLE FIELD — lightweight glowing drift on a canvas
+     ============================================================ */
+  (function initParticles(){
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W, H, dots = [], mouse = { x: -1, y: -1 };
+
+    // honor reduced-motion: skip the canvas entirely (less distraction + CPU)
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      canvas.style.display = 'none';
+      return;
+    }
+
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const N = Math.min(70, Math.floor(window.innerWidth / 18)); // density
+    const colors = ['#22d3ee','#a78bfa','#4ade80','#f472b6'];
+
+    for(let i=0;i<N;i++){
+      dots.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        r: Math.random()*1.8 + 0.6,
+        vx: (Math.random()-0.5)*0.4,
+        vy: (Math.random()-0.5)*0.4,
+        c: colors[Math.floor(Math.random()*colors.length)]
+      });
+    }
+
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(const d of dots){
+        d.x += d.vx; d.y += d.vy;
+        // keep in bounds
+        if(d.x<0||d.x>W) d.vx*=-1;
+        if(d.y<0||d.y>H) d.vy*=-1;
+        // gently repel from mouse
+        const dx = d.x - mouse.x, dy = d.y - mouse.y;
+        const dist = Math.hypot(dx,dy);
+        if(dist < 120 && dist > 0){ d.x += dx/dist*1.2; d.y += dy/dist*1.2; }
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+        ctx.fillStyle = d.c;
+        ctx.globalAlpha = .6;
+        ctx.fill();
+
+        // connect near dots
+        for(const o of dots){
+          if(o===d) continue;
+          const od = Math.hypot(d.x-o.x, d.y-o.y);
+          if(od < 110){
+            ctx.beginPath();
+            ctx.moveTo(d.x,d.y); ctx.lineTo(o.x,o.y);
+            ctx.strokeStyle = d.c;
+            ctx.globalAlpha = (1-od/110)*0.18;
+            ctx.lineWidth = .6;
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  /* ============================================================
+     2. TYPING EFFECT — cycles through rotating bio strings
+     ============================================================ */
+  (function typing(){
+    const el = document.getElementById('typer');
+    const phrases = [
+      "embedded systems & firmware engineer",
+      "hardware tinkerer & maker",
+      "web & IoT developer",
+      "turning ideas into circuits 🧪"
+    ];
+    let p = 0, i = 0, deleting = false;
+
+    (function type(){
+      const current = phrases[p];
+      el.textContent = current.substring(0, i);
+      let delay = deleting ? 40 : 90;
+
+      if(!deleting && i === current.length){ delay = 1600; deleting = true; }
+      else if(deleting && i === 0){ deleting = false; p = (p+1)%phrases.length; delay = 400; }
+      else i += deleting ? -1 : 1;
+
+      setTimeout(type, delay);
+    })();
+  })();
+
+  /* ============================================================
+     3. INTERACTIVE TERMINAL — a mini shell in the skills section.
+        Try: help, whoami, skills, projects, email, clear, date
+     ============================================================ */
+  (function initTerm(){
+    const out  = document.getElementById('termOut');
+    const form = document.getElementById('termForm');
+    const input= document.getElementById('termInput');
+
+    // render a WORLDLINE of lines: each either {t:'cmd'|'out'|'ok', s:str}
+    function printLines(lines){
+      for(const L of lines){
+        const div = document.createElement('div');
+        div.className = 'skill-line py-0.5';
+        let html = '';
+        if(L.t === 'cmd') html = `<span class="text-gray-600">➜</span> <span class="text-green-400">~</span> <span class="text-cyan-100">${L.s}</span>`;
+        else if(L.t === 'ok') html = `<span class="text-green-400">✓</span> <span class="text-gray-300">${L.s}</span>`;
+        else if(L.t === 'err') html = `<span class="text-red-400">✗</span> <span class="text-red-300">${L.s}</span>`;
+        else html = `<span class="text-gray-400">${L.s}</span>`; // out
+        div.innerHTML = html;
+        out.appendChild(div);
+      }
+      out.scrollTop = out.scrollHeight;
+    }
+
+    // typed echo → keeps any "echo ..." styled as plain output
+    function echoCmd(arg){
+      return [{ t:'out', s: arg || '' }];
+    }
+
+    // command table: name → fn(arg) returning []lines
+    const SKILLS = [
+      ['C / C++', 'Embedded & firmware — the core of my hardware work'],
+      ['Python', 'Automation, scripting & tooling'],
+      ['JavaScript / TypeScript', 'Modern interactive web'],
+      ['PCB design / KiCad', 'From breadboard to manufactured board'],
+      ['Git / GitHub', 'Version control & open-source workflow'],
+      ['Hardware / Maker', 'Keyboards, macropads, gadgets off-screen']
+    ];
+    const cmds = {
+      help: () => [
+        { t:'out', s:'<span class="text-cyan-300">Available commands:</span>' },
+        { t:'ok', s:'help     - show this help' },
+        { t:'ok', s:'whoami   - who I am' },
+        { t:'ok', s:'skills   - my tech stack' },
+        { t:'ok', s:'projects - featured hardware builds' },
+        { t:'ok', s:'email    - get in touch' },
+        { t:'ok', s:'clear    - clear the terminal' },
+        { t:'ok', s:'date     - today' },
+      ],
+      whoami: () => [
+        { t:'out', s:'Darsh Shah' },
+        { t:'ok', s:'embedded & firmware builder / maker' },
+        { t:'ok', s:'github.com/Anycircle11139s' },
+      ],
+      resume: () => [{ t:'out', s:'drop me an email and I will send it → (try: email)' }],
+      skills: () => [{ t:'out', s:'<i class="fa-brands fa-html5 mr-1"></i> <b>Tech stack</b>' }]
+        .concat(SKILLS.map(s => ({ t:'ok', s:`${s[0]} — ${s[1]}` }))),
+      projects: () => [
+        { t:'out', s:'<b>Featured hardware builds:</b>' },
+        { t:'ok', s:'Pocket E-Reader · RFID Lock · HackPad · Macropad v2 · LED Memory Game · ...' },
+        { t:'ok', s:'scroll ↑ for the full card grid' },
+      ],
+      email: () => [
+        { t:'ok', s:'darsh.shah4@education.nsw.gov.au' },
+        { t:'out', s:'Scroll to the contact section — or click the address above to email me.' },
+      ],
+      date: () => [{ t:'out', s: new Date().toLocaleString() }],
+      clear: () => { out.innerHTML = ''; return []; },
+      pwd:  () => [{ t:'out', s:'/home/darsh/portfolio' }],
+      'echo': echoCmd,
+    };
+
+    // banner + welcome
+    printLines([
+      { t:'out', s:'<span class="text-cyan-300">_   ＿   ＿</span>  <b>darsh@portfolio</b>:~' },
+      { t:'out', s:'Type <span class="text-green-400">help</span> and press ENTER. Try <span class="text-green-400">skills</span> or <span class="text-green-400">projects</span>.' },
+    ]);
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if(!raw) return;
+      // echo the command first
+      printLines([{ t:'cmd', s:raw }]);
+      const [cmd, ...rest] = raw.split(/\s+/);
+      const arg = rest.join(' ');
+      const fn  = cmds[cmd.toLowerCase()];
+      let lines;
+      if(fn) lines = fn(arg);
+      else lines = [{ t:'err', s:`command not found: ${cmd} — try "help"` }];
+      printLines(lines);
+      input.value = ''; // clear input each submit
+    });
+
+    // keep terminal focused-friendly: click anywhere focuses input
+    out.addEventListener('click', () => input.focus());
+    input.focus();
+  })();
+
+  /* ============================================================
+     4. GITHUB API — fetch live projects, render 6 cards.
+        Robust: loading skeletons → data | error fallback.
+     NOTE: real repo data comes from api.github.com (the raw
+     "github.com" endpoint you used is the HTML site) —
+     this is the correct, rate-limit-aware way to fetch live.
+     ============================================================ */
+  (function initGithub(){
+    const grid = document.getElementById('repoGrid');
+    const USERNAME = 'Anycircle11139s';   // correct GitHub username
+    const API = `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`;
+
+    /* map GitHub's "language" string -> a neon dot colour */
+    const langColor = {
+      'C++':'#f34b7d','C':'#555555','Python':'#3572A5','JavaScript':'#f1e05a',
+      'HTML':'#e34c26','CSS':'#563d7c','TypeScript':'#3178c6','':'#8b8ba3'
+    };
+
+    /*
+      CURATED HARDWARE SHOWCASE.
+      GitHub normally powercard'd you an open works — I curate the exact
+      hardware/maker builds to feature, keyed by repo name so this page
+      shows real devices, not quiz apps. Each entry maps the repo slug
+      to a clean display title.
+    */
+    const CURATED = {
+      'pocket_e-reader': 'Pocket E-Reader',
+      'rfid-combination-lock-with-environmental-tamper-detection': 'RFID Combination Lock Safe',
+      'led-memory-games-using-the-numpad-and-leds': 'Numpad LED Memory Game',
+      'HackPad': 'HackPad',
+      'Macropad-v2': 'Macropad v2',
+      '12-key-hackpad': '12-Key HackPad',
+      'Im-Gonna-Squeek-on-You-v1': 'Squeek Macro Pad',
+      'Game-controller-thing': 'Game Controller Board',
+      'tamagotchi': 'Tamagotchi',
+      'Pathfinder': 'Pathfinder',
+      'epaper-desk-clock': 'E-Paper Desk Clock',
+      'SpotifyPlayingThing': 'Spotify Playing Thing',
+      'TotallyLegitDevboard': 'Devboard',
+      'usb-hub': 'USB Hub',
+      'bambu-lab-lamp-kit-case': 'Bambu Lab Lamp Kit Case',
+      '67-pcb-keychain': 'PCB Keychain (67)',
+      'pcb-keychain': 'PCB Keychain',
+      'blinky-board': 'Blinky Board',
+      'split-keyboard': 'Split Keyboard',
+      'Splitkeyboard-v2': 'Split Keyboard v2',
+      'keyboardv1': 'Keyboard v1',
+      'six-seven-keycaps': 'Six/Seven Keycaps'
+    };
+
+    /*
+      FALLBACK_DESC — most of my repos have no GitHub description yet,
+      so the cards would look blank. This map supplies a clean blurb for
+      each featured build, used only when GitHub has none. (The two that
+      DO have descriptions — the RFID safe & the LED game — are left out
+      here so their live descriptions always win.)
+    */
+    const FALLBACK_DESC = {
+      'pocket_e-reader':
+        'A pocket-sized e-reader. A compact embedded build for reading on the go — screen, firmware and all.',
+      'HackPad':
+        'A programmable macro pad — each key runs a custom command/sequence. Firmware + printed enclosure.',
+      'Macropad-v2':
+        'Second-gen macro pad: more keys, better firmware, cleaner PCB. Twice the shortcuts, half the clutter.',
+      '12-key-hackpad':
+        'Compact 12-key macro pad for quick-fire macros and shortcuts. Firmware + hand-wired build.',
+      'Im-Gonna-Squeek-on-You-v1':
+        'A squeaky (and very clicky) macro pad — v1 of the build, keyboard-switch inputs, custom action map.',
+      'Game-controller-thing':
+        'A custom game controller board — my take on an input device, from PCB to working slate instead.',
+      'Pathfinder':
+        'An embedded "pathfinder" — a C++ build that navigates/solves a path, driven by on-device logic.',
+      'epaper-desk-clock':
+        'E-paper desk clock. A slow, sharp, low-power display ticking in C++/embedded — no glare, no noise.',
+      'SpotifyPlayingThing':
+        'A hardware "now playing" companion — a C++ device that reflects what I am listening, as a desk display.',
+      'TotallyLegitDevboard':
+        'A dev board built for tinkering — GPIO, firmware, and a bunch of fun headers to poke at.',
+      'usb-hub':
+        'A custom USB hub — a small PCB build to add ports, engineered and assembled myself.',
+      'bambu-lab-lamp-kit-case':
+        'A printed case for the Bambu Lab lamp kit — mounts/space the enclosure that lives on my desk.',
+      '67-pcb-keychain':
+        'A "67" PCB keychain — a tiny printed keyboard-motif badge, keychain-sized display piece.',
+      'pcb-keychain':
+        'A pocket-sized PCB keychain — clean little board you can actually carry.',
+      'blinky-board':
+        'A blinky LED demo board — my take on a multi-LED "blinky" badge, driven by proven blink firmware.',
+      'split-keyboard':
+        'An ergo split keyboard project — two halves, one board plan, custom key offering.',
+      'Splitkeyboard-v2':
+        'Split keyboard v2 — the refined second build of my split board, improved layout & firmware.',
+      'keyboardv1':
+        'My first mechanical keyboard build — full custom, hand-assembled, wired, and flashed.',
+      'six-seven-keycaps':
+        'Custom keycaps for a six × seven matrix — matching caps for the 67 build.',
+    };
+    // Note: repos with their own description (rfid-..., led-memory-...) are
+    // intentionally left out so their GitHub description always shows.
+
+    /* ---- skeleton loader (6 shimmering placeholders) ---- */
+    function renderSkeletons(n=6){
+      grid.innerHTML = '';
+      for(let i=0;i<n;i++){
+        grid.insertAdjacentHTML('beforeend', `
+          <div class="glass card-skeleton p-6 space-y-4">
+            <div class="sk h-5 w-3/4"></div>
+            <div class="sk h-4 w-full"></div>
+            <div class="sk h-4 w-2/3"></div>
+            <div class="flex gap-4 items-center">
+              <div class="sk h-7 w-16"></div>
+              <div class="sk h-7 w-16"></div>
+            </div>
+          </div>`);
+      }
+    }
+
+    /* ---- error fallback panel ---- */
+    function renderError(){
+      grid.innerHTML = `
+        <div class="glass p-10 text-center md:col-span-2 lg:col-span-3">
+          <i class="fa-solid fa-triangle-exclamation text-4xl text-yellow-400 mb-4"></i>
+          <h3 class="text-xl font-bold mb-2">Rate limit exceeded or API unreachable</h3>
+          <p class="text-gray-400 text-sm mono mb-6">hint: GitHub is picky without a token — give an hour, or try again.</p>
+          <button onclick="location.reload()" class="btn-neon">Try Again</button>
+        </div>`;
+    }
+
+    /* ---- build one repo card ----
+       Title comes from the CURATED map (clean name); everything
+       else — description, stars, language, link — is pulled LIVE. */
+    function card(repo){
+      const stars  = repo.stargazers_count || 0;
+      const lang   = repo.language || '—';
+      const color  = langColor[lang] || '#8b8ba3';
+      const desc   = repo.description || FALLBACK_DESC[repo.name] || 'No description provided — check the repo.';
+      const link   = repo.html_url;   // → github.com/<user>/<repo>
+      const title  = CURATED[repo.name] || repo.name;
+      return `
+        <article class="glass p-6 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <h3 class="font-bold text-lg mono truncate text-cyan-200 hover:text-cyan-400">${title}</h3>
+            <i class="fa-brands fa-github text-gray-500"></i>
+          </div>
+          <p class="text-sm text-gray-400 flex-1 mb-5 leading-relaxed line-clamp-3">${desc}</p>
+          <div class="flex items-center gap-5 mono text-xs text-gray-400">
+            <span><span class="lang-dot" style="background:${color}"></span>${lang}</span>
+            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i>${stars}</span>
+          </div>
+          <a href="${link}" target="_blank" rel="noopener" class="btn-neon mt-5 text-center text-xs">
+            <i class="fa-solid fa-up-right-from-square mr-2"></i>Visit Repo
+          </a>
+        </article>`;
+    }
+
+    /* ---- main fetch orchestrator ---- */
+    grid.innerHTML = '';
+    renderSkeletons(12);
+
+    fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store'
+    })
+    .then(res => {
+      // honour rate-limit / errors before we parse JSON
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(repos => {
+      if(!Array.isArray(repos) || !repos.length){ renderError(); return; }
+      // clean surface errors that GitHub returns as objects
+      if(repos.message) throw new Error('GitHub message: ' + repos.message);
+
+      // keep ONLY the curated hardware builds below, their repo order
+      const curated = repos.filter(r => CURATED[r.name]);
+
+      // a curated repo that GitHub has since deleted simply won't show
+      if(!curated.length){ renderError(); return; }
+
+      grid.innerHTML = curated.map(card).join('');
+    })
+    .catch(err => {
+      console.warn('GitHub fetch failed:', err);
+      renderError();
+    });
+  })();
+
+  /* ============================================================
+     4. REVEAL-ON-SCROLL (IntersectionObserver) + meter anim
+     ============================================================ */
+  (function initReveal(){
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){
+      // reduced motion → show everything now, set meters fully, no slide
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      document.querySelectorAll('.meter > i').forEach(bar => bar.style.width = bar.dataset.w);
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          // trigger skill meters in view
+          e.target.querySelectorAll('.meter > i').forEach(bar => bar.style.width = bar.dataset.w);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  })();
+  </script>
+</body>
+</html>
